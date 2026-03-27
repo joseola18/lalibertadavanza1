@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Legislativo - Dolly Céspedes</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0b0b1a;
+  color: white;
+}
+
+header {
+  background: linear-gradient(90deg, #2a004f, #4b0082);
+  padding: 20px;
+  text-align: center;
+  border-bottom: 3px solid gold;
+}
+
+.logo { width: 90px; }
+
+nav {
+  background: #1a1a2e;
+  padding: 10px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  margin: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: #1a1a2e;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border-left: 4px solid gold;
+}
+
+.estado {
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.aprobado { background: green; }
+.rechazado { background: red; }
+.comision { background: orange; }
+
+.bloque { color: gold; font-weight: bold; }
+
+#map { height: 400px; border-radius: 10px; }
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 5px;
+  border: none;
+}
+
+button {
+  background: gold;
+  border: none;
+  padding: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+footer {
+  background: #111;
+  padding: 20px;
+  text-align: center;
+  border-top: 2px solid gold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/6/6b/La_Libertad_Avanza_logo.svg">
+  <h1>Portal Legislativo</h1>
+  <p>Concejal Dolly Céspedes</p>
+  <p>Libertador General San Martín - Jujuy</p>
+</header>
+
+<nav>
+  <a href="#proyectos">Proyectos</a>
+  <a href="#mapa">Mapa</a>
+  <a href="#salud">Salud</a>
+  <a href="#equipo">Equipo</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<div class="container">
+
+<h2 id="proyectos">📂 Proyectos Legislativos</h2>
+
+<div class="card">
+  <h3>Alumbrado Público Barrial</h3>
+  <span class="estado aprobado">Aprobado</span>
+  <p class="bloque">Aprobado por: Bloque Libertad Avanza + aliados</p>
+</div>
+
+<div class="card">
+  <h3>Programa de Salud Comunitaria</h3>
+  <span class="estado comision">En Comisión</span>
+  <p>Evaluación en curso por comisión de salud</p>
+</div>
+
+<div class="card">
+  <h3>Centro Deportivo Municipal</h3>
+  <span class="estado rechazado">No aprobado</span>
+  <p class="bloque">No acompañado por otros bloques</p>
+  <p>Motivo: Falta de presupuesto - se solicitó informe</p>
+</div>
+
+</div>
+
+<div class="container">
+
+<h2 id="mapa">🗺️ Problemáticas Urbanas</h2>
+
+<div class="card">
+  <div id="map"></div>
+</div>
+
+</div>
+
+<div class="container">
+
+<h2 id="salud">🏥 Programas de Salud</h2>
+
+<div class="card">
+  <h3>Prevención del Dengue</h3>
+  <p>Operativos de descacharrado y campañas de concientización.</p>
+</div>
+
+<div class="card">
+  <h3>Atención Médica Barrial</h3>
+  <p>Consultorios móviles en barrios vulnerables.</p>
+</div>
+
+<div class="card">
+  <h3>Control de Vacunación</h3>
+  <p>Seguimiento y campañas preventivas.</p>
+</div>
+
+<div class="card">
+  <h3>Salud Infantil</h3>
+  <p>Control pediátrico y nutricional.</p>
+</div>
+
+<div class="card">
+  <h3>Salud Mental Comunitaria</h3>
+  <p>Asistencia psicológica en barrios.</p>
+</div>
+
+</div>
+
+<div class="container">
+
+<h2 id="equipo">👨‍💼 Equipo Técnico</h2>
+
+<div class="card">
+  <p><strong>Dr. Juan Pérez</strong> - Asesor en Salud Pública</p>
+  <p><strong>Lic. María Gómez</strong> - Coordinadora Social</p>
+  <p><strong>Ing. Carlos Rodríguez</strong> - Infraestructura</p>
+  <p><strong>Abg. Lucas Fernández</strong> - Asesor Legal</p>
+  <p><strong>Tec. Ana López</strong> - Gestión Comunitaria</p>
+</div>
+
+</div>
+
+<div class="container">
+
+<h2 id="contacto">📞 Contacto</h2>
+
+<div class="card">
+  <p><strong>Dirección:</strong> Concejo Deliberante</p>
+  <p><strong>Horario:</strong> Lunes a Viernes 08:00 a 14:00</p>
+  <p><strong>Tel:</strong> 03886-XXXXXX</p>
+</div>
+
+<div class="card">
+  <h3>📩 Propuesta Ciudadana</h3>
+  <form>
+    <input type="text" placeholder="Nombre" required>
+    <input type="email" placeholder="Email" required>
+    <textarea placeholder="Escriba su propuesta..." required></textarea>
+    <button>Enviar</button>
+  </form>
+</div>
+
+</div>
+
+<footer>
+  © 2026 Gestión Dolly Céspedes
+</footer>
+
+<script>
+var map = L.map('map').setView([-23.811, -64.787], 13);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+L.circle([-23.812, -64.790], {color: 'blue', fillOpacity: 0.4, radius: 300}).addTo(map).bindPopup("Zona Inundable");
+L.circle([-23.809, -64.785], {color: 'red', fillOpacity: 0.4, radius: 300}).addTo(map).bindPopup("Calles Intransitables");
+L.circle([-23.815, -64.783], {color: 'orange', fillOpacity: 0.4, radius: 300}).addTo(map).bindPopup("Zona con abandono urbano");
+</script>
+
+</body>
+</html>
